@@ -52,7 +52,7 @@ CAPITULOS = [
      "alerta": "Si en algún momento tienes pensamientos de hacerte daño, busca ayuda de inmediato: comunícate con los servicios de emergencia o con la línea de ayuda en crisis de tu país, o habla ya mismo con alguien de confianza.",
      "recordatorio": "En una etapa difícil, la meta no es transformarte: es sostenerte, un paso chiquito a la vez.",
      "reto": "Escribe 3 cosas que hiciste hoy, aunque te parezcan mínimas: levantarte, tomar agua, responder un mensaje. Todas cuentan.",
-     "mimo": "Ábrete una ventana, respira hondo cinco veces y deja que entre la luz."},
+     "mimo": "Abre una ventana, respira hondo cinco veces y deja que entre la luz."},
 
     {"parte": 0, "titulo": "La motivación se va, los hábitos se quedan",
      "frase": "La motivación te hace empezar. El hábito te hace seguir.",
@@ -86,7 +86,7 @@ CAPITULOS = [
         "Ese pensamiento es el que realmente corta los hábitos. No el error, sino el abandono que viene después. Por eso, la regla más importante de este libro es: **nunca falles dos veces seguidas**.",
         "Si hoy no hiciste tu mini reto, mañana es sagrado. No tienes que compensar, ni hacer el doble, ni castigarte. Solo volver a la versión más chiquita de tu hábito.",
         "Te ayuda mucho tener un **plan de vuelta** escrito antes de necesitarlo. Por ejemplo: «Si un día como de más, en la próxima comida armo un plato equilibrado y sigo». «Si no entreno, al día siguiente camino diez minutos». Cuando ya sabes qué hacer, no hay drama: hay un siguiente paso.",
-        "Y háblate como le hablarías a alguien que quieres. Si esa persona te contara que tuvo un mal día, no le dirías que es un desastre. Le dirías: «tranqui, mañana sigues». Date ese mismo trato.",
+        "Y háblate como le hablarías a alguien que quieres. Si esa persona te contara que tuvo un mal día, no le dirías que es un desastre. Le dirías: «no pasa nada, mañana sigues». Date ese mismo trato.",
      ],
      "recordatorio": "Nunca falles dos veces seguidas. Mañana no compensas: solo vuelves.",
      "reto": "Escribe tu plan de vuelta: «Si un día ______, al día siguiente voy a ______».",
@@ -159,7 +159,7 @@ CAPITULOS = [
      "frase": "El mejor ejercicio es el que vas a repetir.",
      "parrafos": [
         "Si el gimnasio te intimida, te aburre o simplemente no te gusta, tengo una buena noticia: **no lo necesitas para empezar a moverte**. El movimiento que más beneficio te da es el que puedes sostener en el tiempo.",
-        "Caminar, bailar en tu casa, andar en bicicleta, subir escaleras, hacer una rutina corta en el living, nadar. Todo cuenta. Como referencia, la Organización Mundial de la Salud recomienda que los adultos acumulen al menos 150 minutos de actividad moderada por semana. Pero no tienes que llegar ahí el primer día: cada minuto suma.",
+        "Caminar, bailar en tu casa, andar en bicicleta, subir escaleras, hacer una rutina corta en la sala, nadar. Todo cuenta. Como referencia, la Organización Mundial de la Salud recomienda que los adultos acumulen al menos 150 minutos de actividad moderada por semana. Pero no tienes que llegar ahí el primer día: cada minuto suma.",
         "Elige tu movimiento con dos preguntas: **¿lo disfruto, o al menos no lo odio?** y **¿lo puedo hacer sin mucha logística?** Si la respuesta es sí, ese es tu punto de partida.",
         "Y si algún día quieres probar el gimnasio, perfecto. En el próximo capítulo tienes una rutina para casa y otra para el gym. Lo importante es empezar por algo que te haga sentir bien, no por lo que «se supone» que deberías hacer.",
      ],

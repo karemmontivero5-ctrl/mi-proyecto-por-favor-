@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Genera ebook/pdf/salida/principal.html; luego pdf.js lo convierte a PDF (A5)."""
-import html, os, re, sys
+import html, os, re, sys, json
 sys.path.insert(0, os.path.dirname(__file__))
 import contenido_principal as C
 
@@ -13,6 +13,10 @@ def md(t):
 
 def ps(lst):
     return "".join(f"<p>{md(p)}</p>" for p in lst or [])
+
+def ps_drop(lst):
+    if not lst: return ""
+    return f'<p class="drop">{md(lst[0])}</p>' + ps(lst[1:])
 
 def ul(lst, cls=""):
     return f'<ul class="{cls}">' + "".join(f"<li>{md(i)}</li>" for i in lst) + "</ul>" if lst else ""
@@ -28,11 +32,14 @@ HOJA = '<svg class="hoja" viewBox="0 0 26 18"><path d="M13 17C13 10 8 5 2 4c0 6 
 CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
 :root{--verde:#0E2818;--verde2:#1E4D32;--oro:#C9A35B;--oro-osc:#9A7432;--crema:#F2EADB;--crema2:#FAF6EE;--tx:#1E2B22;--mut:#5F675F}
-@page{size:148mm 210mm;margin:17mm 15mm 18mm}
-@page full{margin:0}
+@page{size:148mm 210mm;margin:17mm 15mm 19mm;
+  @bottom-center{content:counter(page);font-family:'Montserrat',sans-serif;font-size:7.5pt;color:#9A7432}
+  @top-center{content:'UN DÍA A LA VEZ';font-family:'Cinzel',serif;font-size:6.5pt;letter-spacing:.3em;color:#B9A47A}}
+@page full{margin:0;@bottom-center{content:none}@top-center{content:none}}
+@page:first{@bottom-center{content:none}@top-center{content:none}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{font-family:'Montserrat',sans-serif;font-size:9.6pt;line-height:1.62;color:var(--tx)}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-numeric:lining-nums}
+body{font-family:'Montserrat',sans-serif;font-size:9.8pt;line-height:1.66;color:var(--tx)}
 .full{page:full;width:148mm;height:210mm;position:relative;overflow:hidden;break-after:page;
   background:var(--verde);color:var(--crema);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18mm}
 .full::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 30%,rgba(230,203,142,.14),transparent 65%)}
@@ -53,6 +60,10 @@ body{font-family:'Montserrat',sans-serif;font-size:9.6pt;line-height:1.62;color:
 .divisor h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30pt;line-height:1.05;margin-top:3mm;color:var(--crema)}
 .divisor .lema{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14pt;color:var(--oro)}
 .sec{break-before:page}
+.num-cap{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:40pt;line-height:.9;color:#D9BE85}
+.linea{height:.7px;width:22mm;background:var(--oro);margin:2.5mm 0 2mm}
+.drop::first-letter{font-family:'Cormorant Garamond',serif;font-weight:700;float:left;font-size:30pt;line-height:.82;margin:1.2mm 1.6mm 0 0;color:var(--oro-osc)}
+.fin-cap{text-align:center;margin-top:4mm}
 .kicker{font-family:'Cinzel',serif;font-size:7.6pt;letter-spacing:.28em;text-transform:uppercase;color:var(--oro-osc)}
 h2.t{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:23pt;line-height:1.05;color:var(--verde);margin:1.5mm 0 4mm}
 p{margin-bottom:2.6mm;text-align:left;hyphens:auto}
@@ -78,8 +89,10 @@ li::before{content:'';position:absolute;left:.5mm;top:2.1mm;width:1.8mm;height:1
 .reto p{margin:0}
 .mimo{display:flex;gap:2.5mm;align-items:center;font-size:9pt;color:var(--mut)}
 .mimo strong{color:var(--oro-osc)}
-.indice .parte{font-family:'Cinzel',serif;font-size:7.8pt;letter-spacing:.2em;color:var(--oro-osc);margin:4mm 0 1.5mm}
+.indice .parte{break-after:avoid;font-family:'Cinzel',serif;font-size:7.8pt;letter-spacing:.2em;color:var(--oro-osc);margin:4mm 0 1.5mm}
 .indice .cap{display:flex;gap:3mm;padding:1.4mm 0;border-bottom:.5px solid #E7DFCF;font-size:9.4pt}
+.indice .cap{break-inside:avoid}
+.indice .cap .pg{margin-left:auto;flex:0 0 auto;font-family:'Montserrat',sans-serif;font-size:8.6pt;color:var(--oro-osc)}
 .indice .cap span{flex:0 0 7mm;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:12pt;color:var(--oro-osc);line-height:1.1}
 .semana{margin-bottom:4mm;break-inside:avoid}
 .semana h4{font-family:'Cinzel',serif;font-size:8.4pt;letter-spacing:.14em;color:#fff;background:var(--verde);padding:2mm 3mm;border-radius:1.5mm 1.5mm 0 0}
@@ -103,19 +116,27 @@ def tapa():
 <div class="lema caps">{C.LEMA}</div>
 <div class="marca caps">{C.MARCA}</div></section>"""
 
+PG = {}
+_pg = os.path.join(OUT, "paginas.json")
+if os.path.exists(_pg):
+    PG = json.load(open(_pg, encoding="utf-8"))
+
+def pg(k):
+    return f'<b class="pg">{PG[k]}</b>' if k in PG else ""
+
 def indice():
     out = ['<section class="sec indice"><div class="kicker">Contenido</div><h2 class="t">Índice</h2>',
-           '<div class="cap"><span>·</span>Esto no es otra dieta</div><div class="cap"><span>·</span>Cómo usar este libro</div>']
+           f'<div class="cap"><span>·</span>Esto no es otra dieta{pg("intro")}</div><div class="cap"><span>·</span>Cómo usar este libro{pg("usar")}</div>']
     n = 0
     for i, parte in enumerate(C.PARTES):
         out.append(f'<div class="parte">Parte {parte["num"]} · {parte["titulo"]}</div>')
         for c in C.CAPITULOS:
             if c["parte"] == i:
                 n += 1
-                out.append(f'<div class="cap"><span>{n}</span>{html.escape(c["titulo"])}</div>')
+                out.append(f'<div class="cap"><span>{n}</span>{html.escape(c["titulo"])}{pg(str(n))}</div>')
     out.append('<div class="parte">Para terminar</div>')
-    out.append('<div class="cap"><span>21</span>Tu plan de 21 días para arrancar</div>')
-    out.append('<div class="cap"><span>✉</span>Carta para el día que quieras rendirte</div></section>')
+    out.append(f'<div class="cap"><span>21</span>Tu plan de 21 días para arrancar{pg("plan")}</div>')
+    out.append(f'<div class="cap"><span>✉</span>Carta para el día que quieras rendirte{pg("carta")}</div></section>')
     return "".join(out)
 
 def intro():
@@ -129,9 +150,10 @@ def divisor(p):
             f'<h2>{p["titulo"]}</h2><div class="orn">{HOJA}</div><div class="lema">{p["lema"]}</div></section>')
 
 def capitulo(n, c):
-    partes = [f'<section class="sec"><div class="kicker">Capítulo {n}</div><h2 class="t">{html.escape(c["titulo"])}</h2>',
+    parte = C.PARTES[c["parte"]]["num"]
+    partes = [f'<section class="sec"><div class="num-cap">{n:02d}</div><div class="linea"></div><div class="kicker">Parte {parte} · Capítulo {n}</div><h2 class="t">{html.escape(c["titulo"])}</h2>',
               f'<div class="frase"><div class="kicker">Frase para hoy</div><div class="q">«{html.escape(c["frase"])}»</div></div>',
-              ps(c.get("parrafos")), ul(c.get("lista"))]
+              ps_drop(c.get("parrafos")), ul(c.get("lista"))]
     for titulo, items in c.get("bloques", []):
         partes.append(f'<div class="bloque"><h4>{titulo}</h4>{ul(items)}</div>')
     partes.append(ps(c.get("parrafos2")))
